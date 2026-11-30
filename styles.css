@@ -1,0 +1,121 @@
+/* Northbridge University — shared stylesheet
+   Plain CSS, no external fonts or scripts, so the pages render the same
+   for visitors and for web crawlers. */
+
+:root {
+    --nb-navy: #14284b;
+    --nb-navy-dark: #0c1a33;
+    --nb-gold: #c9a227;
+    --nb-ink: #1f2933;
+    --nb-muted: #52606d;
+    --nb-line: #d9dee5;
+    --nb-surface: #f5f7fa;
+    --nb-white: #ffffff;
+    --nb-radius: 6px;
+    --nb-max: 1100px;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 100%; }
+
+body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--nb-ink);
+    background: var(--nb-white);
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4,
+.site-nav, .btn, table, .eyebrow {
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+h1, h2, h3 { color: var(--nb-navy); line-height: 1.25; }
+h1 { font-size: 2.25rem; margin: 0 0 0.5rem; }
+h2 { font-size: 1.6rem; margin: 2.5rem 0 0.75rem; }
+h3 { font-size: 1.2rem; margin: 1.5rem 0 0.5rem; }
+
+a { color: var(--nb-navy); }
+a:hover, a:focus { color: var(--nb-gold); }
+
+.container { max-width: var(--nb-max); margin: 0 auto; padding: 0 1.25rem; }
+
+.skip-link {
+    position: absolute; left: -999px; top: 0;
+    background: var(--nb-gold); color: var(--nb-navy-dark); padding: 0.5rem 1rem;
+}
+.skip-link:focus { left: 0; }
+
+/* Header and navigation */
+.site-header { background: var(--nb-navy); color: var(--nb-white); border-bottom: 4px solid var(--nb-gold); }
+.site-header .container {
+    display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 0.75rem; padding-top: 1rem; padding-bottom: 1rem;
+}
+.brand { color: var(--nb-white); text-decoration: none; font-size: 1.35rem; font-weight: bold; }
+.brand span { color: var(--nb-gold); }
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.site-nav a {
+    display: block; padding: 0.45rem 0.8rem; color: var(--nb-white);
+    text-decoration: none; border-radius: var(--nb-radius); font-size: 0.95rem;
+}
+.site-nav a:hover, .site-nav a:focus { background: var(--nb-navy-dark); color: var(--nb-gold); }
+.site-nav a[aria-current="page"] { background: var(--nb-gold); color: var(--nb-navy-dark); }
+
+/* Hero */
+.hero { background: linear-gradient(135deg, var(--nb-navy) 0%, #23406f 100%); color: var(--nb-white); padding: 3.5rem 0; }
+.hero h1 { color: var(--nb-white); font-size: 2.6rem; }
+.hero p { max-width: 720px; font-size: 1.15rem; }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; color: var(--nb-gold); margin: 0 0 0.5rem; }
+
+.page-title { background: var(--nb-surface); border-bottom: 1px solid var(--nb-line); padding: 2rem 0; }
+.page-title p { margin: 0; color: var(--nb-muted); max-width: 760px; }
+
+main { padding-bottom: 3rem; }
+
+/* Cards */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+.card { border: 1px solid var(--nb-line); border-top: 4px solid var(--nb-gold); border-radius: var(--nb-radius); padding: 1.25rem; background: var(--nb-white); }
+.card h3 { margin-top: 0; }
+.card p { margin-bottom: 0.75rem; }
+
+.btn {
+    display: inline-block; background: var(--nb-gold); color: var(--nb-navy-dark);
+    padding: 0.6rem 1.1rem; border-radius: var(--nb-radius); text-decoration: none; font-weight: 600;
+}
+.btn:hover, .btn:focus { background: var(--nb-white); color: var(--nb-navy); }
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 1rem 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+caption { text-align: left; font-weight: 600; padding-bottom: 0.5rem; color: var(--nb-muted); }
+th, td { border: 1px solid var(--nb-line); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+thead th { background: var(--nb-navy); color: var(--nb-white); }
+tbody tr:nth-child(even) { background: var(--nb-surface); }
+
+/* Callouts and FAQ */
+.callout { background: var(--nb-surface); border-left: 4px solid var(--nb-gold); padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 var(--nb-radius) var(--nb-radius) 0; }
+.faq dt { font-weight: bold; color: var(--nb-navy); margin-top: 1.25rem; font-family: "Segoe UI", Roboto, Arial, sans-serif; }
+.faq dd { margin: 0.35rem 0 0; }
+
+.on-this-page { font-size: 0.95rem; }
+.on-this-page ul { padding-left: 1.2rem; }
+
+/* Footer */
+.site-footer { background: var(--nb-navy-dark); color: #c8d1dc; padding: 2rem 0; font-size: 0.9rem; }
+.site-footer a { color: var(--nb-white); }
+.site-footer ul { list-style: none; padding: 0; margin: 0.5rem 0 0; display: flex; flex-wrap: wrap; gap: 1rem; }
+
+@media (max-width: 640px) {
+    h1, .hero h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.35rem; }
+    .hero { padding: 2.25rem 0; }
+    .site-header .container { flex-direction: column; align-items: flex-start; }
+}
+
+@media print {
+    .site-nav, .skip-link, .btn { display: none; }
+    .site-header, .hero, .site-footer { background: none; color: #000; }
+}
